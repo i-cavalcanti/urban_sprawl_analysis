@@ -2,11 +2,11 @@
 
 This repository contains a reproducible pipeline for studying associations between urban expansion, environmental change, and PM2.5 pollution across São Paulo municipalities.
 
-Set `parameters.start_year` and `parameters.end_year` in `config.yml`, and the scripts will select the matching input years and write generic start/end-year columns.
+Set `parameters.start_year` and `parameters.end_year` in `config.yml`, and the scripts will select the matching input years and write start/end-year columns.
 
 ## Pipeline overview
 
-The automated pipeline has four analysis outputs plus one optional dashboard:
+The pipeline has four analysis outputs plus one optional dashboard:
 
 ```text
 raw municipal inputs
@@ -65,7 +65,7 @@ The required inputs are:
    IBGE municipal boundary shapefile used for municipality names and study-area filtering.
 
 2. `inputs.input_indicadores`  
-   Municipal environmental/climate indicators already aggregated by municipality, year, and variable. It must contain the configured `start_year` and `end_year` in the `ano` column.
+   Municipal environmental/climate indicators already aggregated by municipality, year, and variable. It must contain the configured `start_year` and `end_year` in the `year` column.
 
 3. `inputs.input_crescimento_urbano`  
    Precomputed urban-growth table. It must contain `CD_MUN` and urban-area columns for the configured start and end years, for example `area_urbana_km2_<start_year>` and `area_urbana_km2_<end_year>`, or generic columns `area_urbana_km2_start_year` and `area_urbana_km2_end_year`.
@@ -123,8 +123,6 @@ The dashboard loads configured interim and processed CSV outputs and provides:
 
 - Overview tables
 - Scatter explorer
-- Missingness report
-- Data browser
 
 ## Main outputs
 

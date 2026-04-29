@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import yaml
 from pathlib import Path
 from typing import Any
 
@@ -25,10 +26,6 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-try:
-    import yaml
-except ImportError as exc:
-    raise SystemExit("PyYAML is not installed. Install it with: pip install PyYAML") from exc
 
 
 # ============================================================
