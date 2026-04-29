@@ -1,0 +1,73 @@
+project:
+  state: SP
+
+paths:
+  data_dir: data
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  outputs_dir: outputs
+  figures_dir: outputs/figures
+  tables_dir: outputs/tables
+  logs_dir: logs
+
+inputs:
+  # Municipal boundary shapefile used to attach municipality names and filter the study area.
+  shp_municipios_path: 'data/raw/SP_Municipios_2025/SP_Municipios_2025.shp'
+
+  # Environmental/climate indicators already aggregated by municipality, year, and variable.
+  input_indicadores: 'data/raw/sp_municipios_indicadores_pond_pop_2000_2022.csv'
+
+  # Precomputed urban-growth table. It must contain CD_MUN and urban-area columns for start_year and end_year.
+  input_crescimento_urbano: 'data/raw/sp_municipios_crescimento_area_urbana_2000_2022.csv'
+
+  # Harmonized population table. The specific start/end population columns are configured under parameters.
+  input_pop: 'data/raw/sp_municipio_pop.csv'
+
+  # Municipal PM2.5 table with CD_MUN and one column per available year.
+  source_pm25: 'data/raw/pm25_municipios.csv'
+
+interim:
+  variacao_indicadores: data/interim/sp_municipios_variacao_indicadores_com_crescimento_urbano_pop.csv
+  pm25_preparado: data/interim/sp_municipios_pm25_preparado.csv
+
+processed:
+  base_final: data/processed/sp_municipios_base_final_com_poluicao.csv
+  df_plot_wide: data/processed/sp_municipios_base_plot_wide.csv
+
+outputs:
+  figure_index: outputs/tables/figure_index.csv
+  descriptive_statistics: outputs/tables/descriptive_statistics.csv
+  correlation_matrix: outputs/tables/correlation_matrix.csv
+  targeted_correlations: outputs/tables/targeted_correlations.csv
+  output_manifest: outputs/tables/output_manifest.csv
+  data_hash_report: outputs/tables/data_hash_report.csv
+
+parameters:
+  start_year: 2000
+  end_year: 2022
+  population_filter_end_year: 100000
+  uf_sp: '35'
+
+  # Population file columns corresponding to start_year and end_year.
+  col_pop_start_year: pop_2000
+  col_pop_end_year: pop_2022
+
+figure_defaults:
+  ndvi_variable: ndvi_median_annual
+  temperature_variable: tempC_mean_clear_annual
+
+dashboard:
+  default_dataset: df_plot_wide
+  dashboard_min_population: 0
+  default_x: crescimento_pct_urbano
+  default_y: variacao_percentual_pm25
+  default_size: pop_total_municipio_end_year
+  default_color: pm25_start_year
+
+reproducibility:
+  write_logs: true
+  figure_notebook: code/03_generate_figures.ipynb
+  executed_figure_notebook: outputs/tables/03_generate_figures_executed.ipynb
+  summary_notebook: code/05_summary_tables.ipynb
+  executed_summary_notebook: outputs/tables/05_summary_tables_executed.ipynb

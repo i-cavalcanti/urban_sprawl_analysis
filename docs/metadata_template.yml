@@ -1,0 +1,14 @@
+title: "São Paulo Urban Sprawl, Environment, and Pollution Pipeline"
+language: "Python"
+environment_manager: "pip"
+main_script: "main.py"
+configuration_file: "config.yml"
+year_parameters:
+  start_year: "parameters.start_year"
+  end_year: "parameters.end_year"
+key_outputs:
+  - "data/processed/sp_municipios_base_final_com_poluicao.csv"
+  - "data/processed/sp_municipios_base_plot_wide.csv"
+  - "outputs/figures/"
+  - "outputs/tables/"
+notes: ""

@@ -1,0 +1,12 @@
+output_path,description,created_by
+data/interim/sp_municipios_variacao_indicadores_com_crescimento_urbano_pop.csv,Long table with indicator changes urban-growth metrics and population,01_build_climate_environment_changes.py
+data/interim/sp_municipios_pm25_preparado.csv,Prepared PM2.5 table with generic start/end-year columns,02_build_pollution_plot_tables.py
+data/processed/sp_municipios_base_final_com_poluicao.csv,Final long analytical table with environmental indicators urban growth population and PM2.5,02_build_pollution_plot_tables.py
+data/processed/sp_municipios_base_plot_wide.csv,Wide plotting table with one row per municipality,02_build_pollution_plot_tables.py
+outputs/figures/*.png,Automatically saved figure files,03_generate_figures.ipynb
+outputs/figures/*.pdf,Automatically saved figure files,03_generate_figures.ipynb
+outputs/tables/figure_index.csv,Index of saved figures,03_generate_figures.ipynb
+outputs/tables/descriptive_statistics.csv,Descriptive statistics for numeric columns,05_summary_tables.ipynb
+outputs/tables/correlation_matrix.csv,Pearson correlation matrix for numeric columns,05_summary_tables.ipynb
+outputs/tables/targeted_correlations.csv,Correlations between urban growth and key outcomes,05_summary_tables.ipynb
+outputs/tables/data_hash_report.csv,SHA256 hash report for data files,code/utils/generate_data_hash_report.py
